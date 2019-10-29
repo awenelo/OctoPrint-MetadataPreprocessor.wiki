@@ -9,8 +9,8 @@ Download latest Python 2.7 version from [here](https://python.org/downloads/wind
 Now open a command prompt, e.g. press the windows key and search for "cmd".
 
 ```
-> mkdir AppData\Roaming\Slic3r\scripts\gcode_metadata
-> cd AppData\Roaming\Slic3r\scripts\gcode_metadata
+> mkdir %APPDATA%\Slic3r\scripts\gcode_metadata
+> cd %APPDATA%\Slic3r\scripts\gcode_metadata
 ```
 
 In the the next step [download](https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/archive/master.zip) and extract the script. Then move the `analysis` folder to the above created directory `C:\Users\MyUser\AppData\Roaming\Slic3r\scripts\gcode_metadata`.
@@ -48,8 +48,10 @@ You can easily integrate the analysis script in your workflow with slic3r. Simpl
 
 ![Slic3r](images/slic3r_win.png)
 
-If you want to supply arguments, e.g. `--g90-extruder`, you need to write a wrapper script. I placed mine under `C:\Users\MyUser\AppData\Roaming\Slic3r\scripts\gcode_metadata\generate_octoprint_metadata.sh`, see screenshot above.
+If you want to supply arguments, e.g. `--g90-extruder`, you need to write a wrapper script. I placed mine under `%APPDATA%\Slic3r\scripts\gcode_metadata\generate_octoprint_metadata.bat`, see screenshot above.
 
 ```
-C:\Users\MyUser\AppData\Roaming\Slic3r\scripts\gcode_metadata\analysis\venv\Scripts\analysis.exe --g90-extruder "%*"
+@echo off
+rem Wrapper script for additional arguments
+%APPDATA%\Slic3r\scripts\gcode_metadata\analysis\venv\Scripts\analysis.exe --g90-extruder "%*"
 ```
