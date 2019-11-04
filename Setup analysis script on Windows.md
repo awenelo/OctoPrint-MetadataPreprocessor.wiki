@@ -6,7 +6,7 @@ Download latest Python 2.7 version from [here](https://python.org/downloads/wind
 
 ![Python setup](images/python_win.png)
 
-Now open a command prompt, e.g. press the windows key and search for "cmd".
+Now open a command prompt (Win + R), type in `cmd` and press enter.
 
 ```
 > mkdir %APPDATA%\Slic3r\scripts\gcode_metadata
